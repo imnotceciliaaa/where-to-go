@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" fill="none">
+ <defs><linearGradient id="rose" x1="30" y1="20" x2="170" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#f7e9e7"/><stop offset=".48" stop-color="#bc8d95"/><stop offset=".7" stop-color="#e7c6c5"/><stop offset="1" stop-color="#a97783"/></linearGradient></defs>
+ <g stroke="url(#rose)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M92 24c14-15 43-11 54 7 10 16-1 29-13 40-11 10-19 17-17 31 2 18-10 31-26 31-14 0-23-8-31-18-7-9-20-3-31-10-14-9-15-25-6-37 8-11 19-15 27-24 12-12 26-12 43-8Z"/>
+  <path d="M103 131c-1 22-5 43-2 67 2 18 12 37 8 53-3 11-13 12-17 2-6-14 1-33 2-51 1-22-4-44-3-65"/>
+  <path d="M37 130c-10 13-9 31 0 44 7 10 15 7 13-3-3-13-8-26-3-38"/>
+  <path d="M153 132c10-14 33-19 42-8 7 10-4 18-16 22-12 4-22 11-20 19 2 8 14 5 22-1"/>
+  <path d="m91 12 5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z"/>
+  <path d="m111 267 5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z"/>
+  <path d="M159 90c5-7 12-9 18-5l-2 12c-5 5-12 7-18 3zM72 184c-5 8-5 17 1 24 5 5 10 2 8-4-3-7-5-13-2-20"/>
+ </g>
+ <g fill="#c4959b"><circle cx="71" cy="17" r="2.5"/><circle cx="193" cy="112" r="2"/><circle cx="86" cy="286" r="2.2"/></g>
+</svg>
