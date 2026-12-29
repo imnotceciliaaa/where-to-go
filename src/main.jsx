@@ -35,7 +35,7 @@ const pickChina=()=>{PO(false);const cnList=cnRef.current.length?cnRef.current:p
   {photos.map((p,i)=>{
     const [x,y,w,angle]=photoLayout[i];
     return <button key={p.qid} className="photo-frame" onClick={()=>pick(p)}
-      style={{'--x':x+'%','--y':y+'%','--w':w,'--tilt':angle+'deg',
+      style={{'--x':(p.qid==='Q43473' ? Math.max(8,x-(x>50?5:2)) : x)+'%','--y':y+'%','--w':w,'--tilt':angle+'deg',
         '--delay':-(i%7)*.83+'s','--duration':(5.5+i%5*.7)+'s',
         
         '--alpha':i<2?.9:.80+(i%3)*.025}}
