@@ -40,3 +40,159 @@
 
 /* Guess mode */
 .guessbox{margin-top:20px;display:flex;flex-direction:column;gap:10px}.gmsg{font-family:'Noto Serif SC',serif;font-size:14px;line-height:1.7;color:#596579;background:#eef4fb;border:1px solid #dbe7f5;border-radius:14px;padding:10px 13px}.gmsg.wrong{background:#fdeaea;border-color:#f6cfcf;color:#a14a4a}.gmsg.win{background:#e9f9ef;border-color:#c9ecd6;color:#2e7d4f;font-size:15px}.gmsg.tell{background:#fff6df;border-color:#f3e2b8;color:#8a6d2f}.grow{display:flex;gap:8px}.grow input{flex:1;min-width:0;font:inherit;font-size:13px;padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.7);color:#35435b;outline:none;box-shadow:inset 0 1px 0 #fff}.grow input::placeholder{color:#a7b0c0}.grow input:focus{border-color:#d7ab62;background:#fff}.grow button{padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,#f6d9a8,#eebd77);color:#6b4f1d;font-weight:600;font-size:13px;border:1px solid #fff;box-shadow:0 6px 16px rgba(160,120,60,.18)}.grow button:hover{filter:brightness(1.04)}.gbtns{display:flex;gap:8px;flex-wrap:wrap}.gbtns button{flex:1;padding:10px 12px;border-radius:14px;font-size:12px;border:1px solid #fff;box-shadow:0 4px 14px rgba(82,76,112,.1)}.gbtns .gagain{background:rgba(255,255,255,.72);color:#5d6b82}.gbtns .gagain:hover{background:#fff}.gbtns .gtell{background:linear-gradient(135deg,#fdf3d8,#f7e3ae);color:#7c5f24}.gstreak{font-size:11px;color:#9a8db2;letter-spacing:.5px}.gnext{padding:11px;border-radius:14px;background:linear-gradient(135deg,#e7f0fc,#dbe7f8);border:1px solid #fff;color:#4c6a92;font-weight:600;font-size:13px;box-shadow:0 5px 16px rgba(76,106,146,.14)}.gnext:hover{background:#eef4fd}
+
+.scope-switch{position:fixed;z-index:3;bottom:15px;left:50%;transform:translateX(-50%);border:1px solid #ffffffb3;border-radius:20px;background:#ffffff65;color:#746d84;font-size:11px;padding:5px 12px;backdrop-filter:blur(12px);white-space:nowrap}
+.scope-switch:hover,.scope-switch:focus-visible{background:#ffffffc9;color:#786741}
+.pick-pop button.active-scope{background:#fff1d5;box-shadow:inset 0 0 0 1px #d7ab6280}
+footer{pointer-events:none}
+footer:has(~ .scope-switch){display:none}
+@media(max-width:650px){.scope-switch{bottom:9px;font-size:10px}}
+
+
+/* Shared glass control for random selection and its scope */
+.random-control{position:fixed;z-index:3;bottom:40px;left:50%;transform:translateX(-50%);width:max-content;min-width:250px;display:flex;flex-direction:column;align-items:stretch;padding:0 15px;border:1px solid #ffffffdf;border-radius:24px;background:linear-gradient(145deg,#ffffffd9,#f1eaf8bd);box-shadow:0 10px 30px #8290a329,inset 0 1px 0 #fff;backdrop-filter:blur(20px) saturate(150%);overflow:hidden}
+.random-control .random,.random-control .scope-switch{position:static!important;left:auto!important;bottom:auto!important;transform:none!important;background:transparent;border:0;box-shadow:none;backdrop-filter:none;border-radius:0}
+.random-control .random{padding:13px 12px 11px;color:#786741;font-weight:600}
+.random-control .scope-switch{border-top:1px solid #b8a8c44d;padding:8px 12px;color:#746d84;font-size:11px}
+.random-control button:hover,.random-control button:focus-visible{color:#936b39;background:#ffffff65}
+@media(max-width:650px){.random-control{bottom:32px;min-width:220px}.random-control .random{padding:10px 8px}.random-control .scope-switch{padding:6px 8px}}
+
+/* Match the hint's glass fill and width */
+.hint{anchor-name:--atlas-hint}
+.random-control{width:anchor-size(--atlas-hint width, 250px);min-width:0;padding:0 10px;background:#ffffff57;border:1px solid #fff9;backdrop-filter:blur(12px);gap:3px}
+.random-control .random{white-space:normal;padding:12px 2px 10px}
+.random-control .scope-switch{padding:8px 2px}
+@media(max-width:650px){.random-control{min-width:0}}
+
+/* Keep both controls in the same layout flow */
+.random-stack{position:fixed;z-index:3;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;width:max-content;max-width:94vw}
+.random-stack .hint,.random-stack .random-control{position:static!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0}
+.random-stack .random-control{width:100%}
+@media(max-width:650px){.random-stack{bottom:32px;gap:12px}}
+.random-stack .hint{width:100%;text-align:center;white-space:normal}
+
+.landmark-preview{position:fixed;z-index:4;right:5%;top:24%;display:flex;align-items:center;gap:10px;max-width:min(290px,85vw);padding:11px 16px;border:1px solid #fff9;border-radius:17px;background:#ffffff80;backdrop-filter:blur(16px);box-shadow:0 8px 24px #8290a320;color:#596579;pointer-events:none;animation:landmark-in .2s ease-out}
+.landmark-preview .landmark-spark{font-size:23px;color:#b58b51}
+.landmark-preview div{display:flex;flex-direction:column;gap:3px}
+.landmark-preview small{font-size:8px;letter-spacing:2px;color:#9988ab}
+.landmark-preview strong{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:500;color:#46566c}
+.landmark-preview div span{font-size:10px;color:#778399}
+@keyframes landmark-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.landmark-preview{top:28%;right:4%;padding:8px 11px}.landmark-preview strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.landmark-preview{animation:none}}
+
+.landmark-marker{width:17px;height:17px;padding:0;border:1px solid #fff1c9;border-radius:50%;background:#d6a66455;box-shadow:0 0 0 3px #ffe7b52e,0 0 10px #ffe0a8a6;display:grid;place-items:center;cursor:pointer}
+.landmark-marker span{width:6px;height:6px;transform:rotate(45deg);background:#fff4d8;border-radius:1px;box-shadow:0 0 5px #fff1c9}
+.landmark-marker:hover,.landmark-marker:focus-visible{background:#e3b87599;box-shadow:0 0 0 4px #ffe7b54d,0 0 14px #ffe0a8c9;outline:none}
+.landmark-marker{width:13px;height:13px;box-shadow:0 0 0 2px #ffe7b52e,0 0 8px #ffe0a880}
+.landmark-marker span{width:4px;height:4px}
+
+.landmark-balloon{position:relative;width:0;height:0;border:0;padding:0;background:none;overflow:visible}
+.balloon-art{position:absolute;width:38px;height:60px;left:-19px;bottom:-3px;overflow:visible;filter:drop-shadow(0 2px 4px #a7845838);transition:filter .2s}
+.balloon-body{transform-origin:24px 50px;animation:balloon-sway 4.8s ease-in-out infinite alternate}
+.landmark-balloon:nth-child(3n) .balloon-body{animation-delay:-2s}
+.landmark-balloon:hover .balloon-art,.landmark-balloon:focus-visible .balloon-art{filter:drop-shadow(0 2px 6px #c49a62a6)}
+.landmark-balloon:focus-visible{outline:none}
+@keyframes balloon-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.balloon-body{animation:none}}
+@media(max-width:650px){.balloon-art{width:32px;height:51px;left:-16px}}
+
+/* The CSS2D anchor stays at the coordinate, while the balloon is a real button. */
+.balloon-anchor{width:0;height:0;pointer-events:none;overflow:visible}
+.balloon-anchor .landmark-balloon{position:absolute;left:-22px;bottom:-3px;width:44px;height:64px;border:0;padding:0;background:transparent;pointer-events:auto;cursor:pointer;overflow:visible;touch-action:manipulation}
+.balloon-anchor .balloon-art{left:3px;bottom:1px;pointer-events:none}
+@media(max-width:650px){.balloon-anchor .landmark-balloon{width:40px;height:55px;left:-20px}.balloon-anchor .balloon-art{left:4px}}
+.balloon-anchor .landmark-balloon{width:48px;height:71px;left:-24px}
+.balloon-anchor .balloon-art{width:42px;height:66px;left:3px}
+@media(max-width:650px){
+  .balloon-anchor .landmark-balloon{width:42px;height:60px;left:-21px}
+  .balloon-anchor .balloon-art{width:35px;height:56px;left:3.5px}
+}
+
+
+/* Photographs in the side margins, clear of the globe and controls. */
+.photo-orbit{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.photo-frame{position:absolute;left:var(--x);top:var(--y);width:max-content;max-width:min(calc(var(--w) * 1vw),180px);
+  padding:0;pointer-events:auto;border:1px solid #ffffff35;border-radius:clamp(6px,.75vw,12px);
+  background:transparent;box-shadow:0 5px 16px #76658420;overflow:hidden;cursor:pointer;
+  transform:translate(-50%,-50%) rotate(var(--tilt));
+  animation:photo-drift var(--duration) ease-in-out var(--delay) infinite alternate}
+.photo-window{display:block;overflow:hidden;border-radius:inherit}
+.photo-window img{display:block;width:auto;height:auto;max-width:min(calc(var(--w) * 1vw),180px);max-height:min(16vh,160px);
+  object-fit:contain;opacity:var(--alpha);filter:saturate(.82) contrast(.95) brightness(1.04);
+  transition:opacity .25s,filter .25s}
+.photo-frame:hover,.photo-frame:focus-visible{animation-play-state:paused;z-index:5;outline:1px solid #ffffff85}
+.photo-frame:hover img,.photo-frame:focus-visible img{opacity:1;filter:saturate(.95) contrast(1) brightness(1)}
+@keyframes photo-drift{
+ from{transform:translate(calc(-50% - 1px),calc(-50% + 2px)) rotate(var(--tilt))}
+ to{transform:translate(calc(-50% + 2px),calc(-50% - 4px)) rotate(var(--tilt))}
+}
+/* Extra overlapping photographs only when there is ample side space. */
+.photo-frame:nth-child(n+7){display:none}
+@media(min-width:1200px) and (min-aspect-ratio: 3/2) and (min-height:700px){
+ .photo-frame:nth-child(n+7){display:block}
+}
+@media(max-width:800px){
+ .photo-frame:nth-child(n+5){display:none}
+ .photo-frame{max-width:min(calc(var(--w) * 1vw),95px)}
+ .photo-window img{max-width:min(calc(var(--w) * 1vw),95px)}
+}
+@media(max-width:560px){
+ .photo-frame{max-width:12vw;border-radius:6px}
+ .photo-window img{max-width:12vw;max-height:12vh}
+ .photo-frame:nth-child(n+3){display:none}
+}
+@media(max-height:560px){.photo-frame:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.photo-frame{animation:none}}
+
+/* Two additional photographs where the side margins have room. */
+@media(min-height:640px){
+ .photo-frame:nth-child(5),.photo-frame:nth-child(6){display:block}
+}
+@media(min-width:1000px) and (min-aspect-ratio: 3/2) and (min-height:640px){
+ .photo-frame:nth-child(7),.photo-frame:nth-child(8){display:block}
+}
+
+/* Keep additional side photographs visible when vertical space permits. */
+@media(min-height:640px){
+ .photo-frame:nth-child(9),.photo-frame:nth-child(10){display:block}
+}
+@media(min-width:1000px) and (min-aspect-ratio:3/2) and (min-height:640px){
+ .photo-frame:nth-child(9),.photo-frame:nth-child(10){display:block}
+}
+@media(max-width:560px){
+ .photo-frame:nth-child(3){display:block;left:7%;top:70%;width:12vw}
+}
+
+/* Consistent photo scale, with each image retaining its natural proportions. */
+.photo-frame{width:max-content;max-width:none}
+.photo-window img{width:auto;height:auto;max-width:min(11vw,150px);max-height:min(11vw,150px,18vh)}
+@media(max-width:800px){
+ .photo-window img{max-width:11vw;max-height:min(11vw,18vh)}
+}
+
+/* Balanced crops keep very tall or wide photographs from becoming strips. */
+.photo-frame{width:min(calc(var(--w) * 1vw),170px);max-width:none;
+  border-color:#ffffff55;box-shadow:0 5px 16px #76658420}
+.photo-window img{width:100%;height:auto;max-width:none;max-height:none;
+  aspect-ratio:clamp(.8,var(--natural-ratio,1.2),1.65);object-fit:cover;object-position:center 38%}
+.photo-frame:nth-child(n+7){display:none}
+@media(min-width:1100px) and (min-aspect-ratio:3/2) and (min-height:700px){
+ .photo-frame:nth-child(n+7){display:block}
+}
+@media(max-width:800px){
+ .photo-frame{width:min(calc(var(--w) * 1vw),95px)}
+}
+@media(max-width:560px){
+ .photo-frame{width:12vw}
+ .photo-frame:nth-child(n+5){display:none}
+ .photo-frame:nth-child(3){left:7%;top:65%}
+}
+@media(max-height:560px){.photo-frame:nth-child(n+5){display:none}}
+/* Keep a little breathing room between the photographs and the viewport edge. */
+@media(max-width:560px){
+ .photo-frame:nth-child(3){left:10.5%}
+ .photo-frame:nth-child(4){left:89.5%}
+}
+.image-credit{font-size:10px;color:#697b93;margin:4px 0 10px}
+.image-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
